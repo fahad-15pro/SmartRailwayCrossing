@@ -42,7 +42,7 @@ bool audioMuted = false;
 int musicDelay = 0;
 int bellDelay = 0;
 
-bool soundFileExists(const char* path)
+bool soundFileExists(const char* path)  // Md. Abdur Rahman | Checks whether a WAV file can be opened.
 {
     FILE* file = fopen(path, "rb");
     if (file == NULL)
@@ -51,7 +51,7 @@ bool soundFileExists(const char* path)
     return true;
 }
 
-bool soundIsPlaying(SoundVoice& voice)
+bool soundIsPlaying(SoundVoice& voice)  // Azraf Bin Faruque Mahi | Checks whether a sound is still playing.
 {
     if (voice == 0)
         return false;
@@ -69,7 +69,7 @@ bool soundIsPlaying(SoundVoice& voice)
     return false;
 }
 
-void stopSound(SoundVoice& voice)
+void stopSound(SoundVoice& voice)  // Azraf Bin Faruque Mahi | Stops one sound.
 {
     if (!soundIsPlaying(voice))
         return;
@@ -86,7 +86,7 @@ void stopSound(SoundVoice& voice)
     voice = 0;
 }
 
-bool playSoundFile(SoundVoice& voice, const char* filename)
+bool playSoundFile(SoundVoice& voice, const char* filename)  // Jannatul Fardus Natasha | Starts a WAV file using the platform audio player.
 {
     if (!audioReady || audioMuted)
         return false;
@@ -139,7 +139,7 @@ bool playSoundFile(SoundVoice& voice, const char* filename)
     return true;
 }
 
-void stopSceneSounds()
+void stopSceneSounds()  // Md. Abdur Rahman | Stops the horn, bell and collision sound.
 {
     stopSound(trainVoice);
     stopSound(bellVoice);
@@ -147,14 +147,14 @@ void stopSceneSounds()
     bellDelay = 0;
 }
 
-void stopAllSounds()
+void stopAllSounds()  // Md. Abdur Rahman | Stops the scene sounds and the background music.
 {
     stopSceneSounds();
     stopSound(musicVoice);
     musicDelay = 0;
 }
 
-bool setupSound(int argc, char** argv)
+bool setupSound(int argc, char** argv)  // Md. Abdur Rahman | Finds the audio folder and sets up playback.
 {
     if (argc == 3 && strcmp(argv[1], "--railway-audio") == 0)
     {
@@ -191,18 +191,18 @@ bool setupSound(int argc, char** argv)
     return true;
 }
 
-void playTrainHorn()
+void playTrainHorn()  // Minhajul Islam | Plays the train horn.
 {
     playSoundFile(trainVoice, "train.wav");
 }
 
-void playCollisionSound()
+void playCollisionSound()  // Md. Abdur Rahman | Stops the horn and plays the collision sound.
 {
     stopSound(trainVoice);
     playSoundFile(impactVoice, "collision.wav");
 }
 
-void updateSound(bool redLight)
+void updateSound(bool redLight)  // Azraf Bin Faruque Mahi | Restarts the music and controls the warning bell.
 {
     if (!audioReady || audioMuted)
         return;
@@ -238,7 +238,7 @@ void updateSound(bool redLight)
     soundIsPlaying(impactVoice);
 }
 
-void toggleMute()
+void toggleMute()  // Jannatul Fardus Natasha | Turns the sound on or off.
 {
     audioMuted = !audioMuted;
     if (audioMuted)
@@ -305,7 +305,7 @@ bool warning = false;
 bool manualGate = false;
 
 // Shared shapes and the color palette for each time of day.
-void paint(int r, int g, int b)
+void paint(int r, int g, int b)  // Jannatul Fardus Natasha | Sets the drawing color for the current light and weather.
 {
     if (night)
         glColor3f(r * 0.00104f + 0.031f, g * 0.00166f + 0.043f,
@@ -318,7 +318,7 @@ void paint(int r, int g, int b)
 }
 
 // Only the colors and small details change with the season.
-void seasonalColor(int r, int g, int b, int wr, int wg, int wb, int sr, int sg, int sb)
+void seasonalColor(int r, int g, int b, int wr, int wg, int wb, int sr, int sg, int sb)  // Jannatul Fardus Natasha | Picks a color for normal, winter or spring scenery.
 {
     if (winter)
         paint(wr, wg, wb);
@@ -328,7 +328,7 @@ void seasonalColor(int r, int g, int b, int wr, int wg, int wb, int sr, int sg, 
         paint(r, g, b);
 }
 
-void rectangle(float x1, float y1, float x2, float y2)
+void rectangle(float x1, float y1, float x2, float y2)  // Minhajul Islam | Draws a filled rectangle.
 {
     glBegin(GL_QUADS);
     glVertex2f(x1, y1);
@@ -339,7 +339,7 @@ void rectangle(float x1, float y1, float x2, float y2)
 }
 
 void fourPoints(float x1, float y1, float x2, float y2,
-                float x3, float y3, float x4, float y4)
+                float x3, float y3, float x4, float y4)  // Minhajul Islam | Draws a filled shape using four points.
 {
     glBegin(GL_QUADS);
     glVertex2f(x1, y1);
@@ -349,7 +349,7 @@ void fourPoints(float x1, float y1, float x2, float y2,
     glEnd();
 }
 
-void triangle(float x1, float y1, float x2, float y2, float x3, float y3)
+void triangle(float x1, float y1, float x2, float y2, float x3, float y3)  // Minhajul Islam | Draws a filled triangle.
 {
     glBegin(GL_TRIANGLES);
     glVertex2f(x1, y1);
@@ -358,7 +358,7 @@ void triangle(float x1, float y1, float x2, float y2, float x3, float y3)
     glEnd();
 }
 
-void oval(float x, float y, float rx, float ry)
+void oval(float x, float y, float rx, float ry)  // Minhajul Islam | Draws a filled oval.
 {
     glBegin(GL_TRIANGLE_FAN);
     glVertex2f(x, y);
@@ -372,7 +372,7 @@ void oval(float x, float y, float rx, float ry)
     glEnd();
 }
 
-void line(float x1, float y1, float x2, float y2, float width = 1.0f)
+void line(float x1, float y1, float x2, float y2, float width = 1.0f)  // Minhajul Islam | Draws a line with the given width.
 {
     glLineWidth(width);
     glBegin(GL_LINES);
@@ -382,7 +382,7 @@ void line(float x1, float y1, float x2, float y2, float width = 1.0f)
     glLineWidth(1.0f);
 }
 
-void glow(float x, float y, float radius, float r, float g, float b, float a)
+void glow(float x, float y, float radius, float r, float g, float b, float a)  // Azraf Bin Faruque Mahi | Draws a soft glow around a light.
 {
     glBegin(GL_TRIANGLE_FAN);
     glColor4f(r, g, b, a);
@@ -398,7 +398,7 @@ void glow(float x, float y, float radius, float r, float g, float b, float a)
     glEnd();
 }
 
-void drawCloud(float x, float y, float size)
+void drawCloud(float x, float y, float size)  // Jannatul Fardus Natasha | Draws one cloud.
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
@@ -415,7 +415,7 @@ void drawCloud(float x, float y, float size)
     glPopMatrix();
 }
 
-void drawSky()
+void drawSky()  // Jannatul Fardus Natasha | Draws the sky for the current time and weather.
 {
     glBegin(GL_QUADS);
 
@@ -513,7 +513,7 @@ void drawSky()
     }
 }
 
-void drawHill(float height, float wave, float phase, int r, int g, int b)
+void drawHill(float height, float wave, float phase, int r, int g, int b)  // Jannatul Fardus Natasha | Draws a hill in the background.
 {
     paint(r, g, b);
     glBegin(GL_QUAD_STRIP);
@@ -528,7 +528,7 @@ void drawHill(float height, float wave, float phase, int r, int g, int b)
     glEnd();
 }
 
-void drawTree(float x, float y, float size, bool tall)
+void drawTree(float x, float y, float size, bool tall)  // Jannatul Fardus Natasha | Draws a tree for the current season.
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
@@ -604,7 +604,7 @@ void drawTree(float x, float y, float size, bool tall)
     glPopMatrix();
 }
 
-void drawWindow(float x, float y, float w, float h)
+void drawWindow(float x, float y, float w, float h)  // Azraf Bin Faruque Mahi | Draws a house window.
 {
     paint(242, 222, 174);
     rectangle(x - 2, y - 2, x + w + 2, y + h + 2);
@@ -620,7 +620,7 @@ void drawWindow(float x, float y, float w, float h)
     rectangle(x - 3, y - 3, x + w + 3, y - 1);
 }
 
-void drawHouse(float x, float y, float size, bool terracotta)
+void drawHouse(float x, float y, float size, bool terracotta)  // Azraf Bin Faruque Mahi | Draws a house in the background.
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
@@ -681,7 +681,7 @@ void drawHouse(float x, float y, float size, bool terracotta)
     glPopMatrix();
 }
 
-void drawFence(float x, float y, int posts, float step)
+void drawFence(float x, float y, int posts, float step)  // Azraf Bin Faruque Mahi | Draws a fence with repeated posts.
 {
     paint(121, 104, 73);
     rectangle(x, y + 10, x + (posts - 1) * step, y + 13);
@@ -697,7 +697,7 @@ void drawFence(float x, float y, int posts, float step)
     }
 }
 
-void drawField(float x, float y, float width, float height)
+void drawField(float x, float y, float width, float height)  // Azraf Bin Faruque Mahi | Draws a field.
 {
     seasonalColor(184, 155, 63, 172, 202, 219, 87, 151, 66);
     fourPoints(x - 8, y - 5, x + width + 7, y - 5,
@@ -717,7 +717,7 @@ void drawField(float x, float y, float width, float height)
     }
 }
 
-void drawPond()
+void drawPond()  // Jannatul Fardus Natasha | Draws the pond and its details.
 {
     if (winter)
     {
@@ -788,7 +788,7 @@ void drawPond()
     }
 }
 
-void drawSpringFlowers(float startX, float startY, int count)
+void drawSpringFlowers(float startX, float startY, int count)  // Jannatul Fardus Natasha | Draws groups of flowers in the spring scene.
 {
     for (int i = 0; i < count; i++)
     {
@@ -814,7 +814,7 @@ void drawSpringFlowers(float startX, float startY, int count)
     }
 }
 
-void drawButterfly(float x, float y)
+void drawButterfly(float x, float y)  // Jannatul Fardus Natasha | Draws a butterfly with moving wings.
 {
     float wing = 3.5f + 2 * sinf(seconds * 14);
     paint(239, 133, 52);
@@ -824,7 +824,7 @@ void drawButterfly(float x, float y)
     line(x, y - 3, x, y + 3, 1.4f);
 }
 
-void drawLandscape()
+void drawLandscape()  // Md. Abdur Rahman | Draws the background and adds the seasonal details.
 {
     if (winter)
     {
@@ -925,12 +925,12 @@ void drawLandscape()
 }
 
 // Road, track and moving objects are reused in every chapter.
-float roadCenter(float y)
+float roadCenter(float y)  // Minhajul Islam | Finds the middle of the road at a given height.
 {
     return 625.0f + y * 0.168f;
 }
 
-float roadHalfWidth(float y)
+float roadHalfWidth(float y)  // Minhajul Islam | Finds how wide one half of the road is.
 {
     float half = 145.0f - y * 0.192f;
     if (y > 423)
@@ -938,12 +938,12 @@ float roadHalfWidth(float y)
     return half;
 }
 
-float carScale(float y)
+float carScale(float y)  // Minhajul Islam | Makes cars appear smaller farther away.
 {
     return CAR_SCALE_START - CAR_PERSPECTIVE * y;
 }
 
-float carCenter(float y, bool facingDown = false)
+float carCenter(float y, bool facingDown = false)  // Minhajul Islam | Finds the center of a car in its lane.
 {
     float lane = roadHalfWidth(y) * 0.50f;
     if (facingDown)
@@ -951,7 +951,7 @@ float carCenter(float y, bool facingDown = false)
     return roadCenter(y) - lane;
 }
 
-void roadStrip(float y1, float y2, float a, float b, float extra)
+void roadStrip(float y1, float y2, float a, float b, float extra)  // Minhajul Islam | Draws a strip that follows the road.
 {
     float w1 = roadHalfWidth(y1) + extra;
     float w2 = roadHalfWidth(y2) + extra;
@@ -959,7 +959,7 @@ void roadStrip(float y1, float y2, float a, float b, float extra)
                roadCenter(y2) + w2 * b, y2, roadCenter(y2) + w2 * a, y2);
 }
 
-void drawRoadArrow(float y, bool facingDown)
+void drawRoadArrow(float y, bool facingDown)  // Minhajul Islam | Draws an arrow for the lane direction.
 {
     glPushMatrix();
     glTranslatef(carCenter(y, facingDown), y, 0);
@@ -974,7 +974,7 @@ void drawRoadArrow(float y, bool facingDown)
     glPopMatrix();
 }
 
-void drawRoadPost(float y, float side)
+void drawRoadPost(float y, float side)  // Minhajul Islam | Draws a roadside marker.
 {
     float x = roadCenter(y) + side * (roadHalfWidth(y) + 12);
     float size = carScale(y);
@@ -987,7 +987,7 @@ void drawRoadPost(float y, float side)
     rectangle(x - 2.7f * size, y + 8 * size, x + 2.7f * size, y + 11 * size);
 }
 
-void drawRoad()
+void drawRoad()  // Minhajul Islam | Draws the road and lane markings.
 {
     // Narrower strips in the distance preserve the perspective of the markings.
     if (winter)
@@ -1052,7 +1052,7 @@ void drawRoad()
     }
 }
 
-void drawTrack()
+void drawTrack()  // Minhajul Islam | Draws the rails and sleepers.
 {
     paint(116, 122, 92);
     rectangle(viewLeft, 298, viewRight, 373);
@@ -1092,7 +1092,7 @@ void drawTrack()
     rectangle(viewLeft, 353, viewRight, 354);
 }
 
-void drawRailSign(float x, float y, float size)
+void drawRailSign(float x, float y, float size)  // Md. Abdur Rahman | Draws the railway warning sign.
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
@@ -1115,7 +1115,7 @@ void drawRailSign(float x, float y, float size)
 }
 
 // Text_Rendering.cpp from the faculty sample.
-void renderBitmapString(float x, float y, float z, void* font, const char* text)
+void renderBitmapString(float x, float y, float z, void* font, const char* text)  // Md. Abdur Rahman | Draws text one character at a time.
 {
     const char* c;
     glRasterPos3f(x, y, z);
@@ -1123,7 +1123,7 @@ void renderBitmapString(float x, float y, float z, void* font, const char* text)
         glutBitmapCharacter(font, *c);
 }
 
-int bitmapWidth(void* font, const char* text)
+int bitmapWidth(void* font, const char* text)  // Md. Abdur Rahman | Measures the width of the text.
 {
     int width = 0;
     for (int i = 0; text[i] != '\0'; i++)
@@ -1131,7 +1131,7 @@ int bitmapWidth(void* font, const char* text)
     return width;
 }
 
-void drawSignText(float x, float y, const char* text, void* font)
+void drawSignText(float x, float y, const char* text, void* font)  // Md. Abdur Rahman | Centers text on the sign and adjusts the font size.
 {
     float worldPerPixel = (viewRight - viewLeft) / windowWidth;
     int width = bitmapWidth(font, text);
@@ -1149,7 +1149,7 @@ void drawSignText(float x, float y, const char* text, void* font)
     renderBitmapString(x - width * worldPerPixel / 2.0f, y, 0, font, text);
 }
 
-const char* crossingStatus()
+const char* crossingStatus()  // Md. Abdur Rahman | Chooses the words shown on the crossing sign.
 {
     if (hit)
         return "COLLISION";
@@ -1168,7 +1168,7 @@ const char* crossingStatus()
     return "UNPROTECTED";
 }
 
-void drawCrossingSign()
+void drawCrossingSign()  // Md. Abdur Rahman | Draws the crossing status sign and its color.
 {
     const float x = 467.0f;
     bool trainNear = trainMoving && trainX >= HORN_X && trainX - TRAIN_LENGTH <= CLEAR_X;
@@ -1201,7 +1201,7 @@ void drawCrossingSign()
     }
 }
 
-void drawStreetLamp(float x, float y, float direction, float size)
+void drawStreetLamp(float x, float y, float direction, float size)  // Azraf Bin Faruque Mahi | Draws a streetlamp and lights it at night.
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
@@ -1231,7 +1231,7 @@ void drawStreetLamp(float x, float y, float direction, float size)
     glPopMatrix();
 }
 
-void drawCar(float x, float y, float size, bool stopped, int color, bool facingDown = false)
+void drawCar(float x, float y, float size, bool stopped, int color, bool facingDown = false)  // Minhajul Islam | Draws a car and its lights.
 {
     glPushMatrix();
     glTranslatef(x, y, 0);
@@ -1306,7 +1306,7 @@ void drawCar(float x, float y, float size, bool stopped, int color, bool facingD
     glPopMatrix();
 }
 
-void drawWheel(float x)
+void drawWheel(float x)  // Minhajul Islam | Draws a train wheel.
 {
     paint(39, 50, 51);
     oval(x, 8, 10, 10);
@@ -1316,7 +1316,7 @@ void drawWheel(float x)
     oval(x, 8, 2.4f, 2.4f);
 }
 
-void drawTrainWindow(float x, float y, float width, float height)
+void drawTrainWindow(float x, float y, float width, float height)  // Minhajul Islam | Draws a window on the train.
 {
     paint(226, 213, 167);
     rectangle(x - 2, y - 2, x + width + 2, y + height + 2);
@@ -1329,7 +1329,7 @@ void drawTrainWindow(float x, float y, float width, float height)
     triangle(x + 2, y + 2, x + 2, y + height - 2, x + width - 4, y + height - 2);
 }
 
-void drawCoach(float x)
+void drawCoach(float x)  // Minhajul Islam | Draws one train coach.
 {
     glPushMatrix();
     glTranslatef(x, 0, 0);
@@ -1361,7 +1361,7 @@ void drawCoach(float x)
     glPopMatrix();
 }
 
-void drawTrain()
+void drawTrain()  // Minhajul Islam | Draws the locomotive and coaches at the current position.
 {
     glPushMatrix();
     glTranslatef(trainX, 321, 0);
@@ -1425,7 +1425,7 @@ void drawTrain()
     glPopMatrix();
 }
 
-void drawGate(float y, float direction, float size)
+void drawGate(float y, float direction, float size)  // Azraf Bin Faruque Mahi | Draws the rotating gate arm and signal lights.
 {
     float x = roadCenter(y) - direction * (roadHalfWidth(y) + 8.0f);
 
@@ -1498,12 +1498,12 @@ void drawGate(float y, float direction, float size)
     glPopMatrix();
 }
 
-bool trainInDetectionZone()
+bool trainInDetectionZone()  // Azraf Bin Faruque Mahi | Checks whether the train is inside the detection zone.
 {
     return trainMoving && trainX >= DETECT_X && trainX - TRAIN_LENGTH <= CLEAR_X;
 }
 
-void drawDetector()
+void drawDetector()  // Azraf Bin Faruque Mahi | Draws the detector and shows when it sees the train.
 {
     paint(43, 65, 65);
     rectangle(DETECT_X - 12, 302, DETECT_X + 12, 310);
@@ -1521,7 +1521,7 @@ void drawDetector()
     oval(DETECT_X, 307, 2.4f, 2.4f);
 }
 
-void drawCabinet(float x, float y)
+void drawCabinet(float x, float y)  // Azraf Bin Faruque Mahi | Draws the control box and its status light.
 {
     paint(109, 111, 91);
     rectangle(x - 4, y, x + 19, y + 4);
@@ -1538,7 +1538,7 @@ void drawCabinet(float x, float y)
     oval(x + 9, y + 21, 1.8f, 1.8f);
 }
 
-void drawRain()
+void drawRain()  // Jannatul Fardus Natasha | Draws moving rain drops in the rainy scene.
 {
     glLineWidth(1.0f);
     glBegin(GL_LINES);
@@ -1572,7 +1572,7 @@ void drawRain()
     }
 }
 
-void drawSnow()
+void drawSnow()  // Azraf Bin Faruque Mahi | Draws moving snow in the winter scene.
 {
     for (int i = 0; i < 64; i++)
     {
@@ -1590,7 +1590,7 @@ void drawSnow()
     }
 }
 
-void drawImpact()
+void drawImpact()  // Md. Abdur Rahman | Draws the impact effect at the collision point.
 {
     float x = impactX;
     float y = impactY;
@@ -1610,7 +1610,7 @@ void drawImpact()
     glLineWidth(1.0f);
 }
 
-void drawTraffic(bool northOfRail)
+void drawTraffic(bool northOfRail)  // Minhajul Islam | Draws the three cars on either side of the track.
 {
     if ((carY >= TRACK_BOTTOM) == northOfRail)
         drawCar(carCenter(carY), carY, carScale(carY), braking || hit, 1);
@@ -1620,7 +1620,7 @@ void drawTraffic(bool northOfRail)
         drawCar(carCenter(opposingY, true), opposingY, carScale(opposingY), opposingBraking || hit, 3, true);
 }
 
-void display()
+void display()  // Minhajul Islam | Draws the current scene in the correct order.
 {
     glClear(GL_COLOR_BUFFER_BIT);
     glLoadIdentity();
@@ -1664,7 +1664,7 @@ void display()
 }
 
 // Crossing rules and timer animation.
-void updateGate()
+void updateGate()  // Azraf Bin Faruque Mahi | Lowers the gate for the train and raises it after the train clears.
 {
     if (scene < 4)
         return;
@@ -1687,12 +1687,12 @@ void updateGate()
     warning = lowerGate || gateAngle < OPEN_ANGLE;
 }
 
-bool gateBlocksRoad()
+bool gateBlocksRoad()  // Azraf Bin Faruque Mahi | Checks whether traffic should stop at the gate.
 {
     return scene >= 4 && (warning || manualGate || trainInDetectionZone());
 }
 
-bool moveNorth(float& y, float nextY, float otherY, bool yieldAtLine)
+bool moveNorth(float& y, float nextY, float otherY, bool yieldAtLine)  // Minhajul Islam | Moves a car while keeping space from the other car.
 {
     float wantedY = nextY;
     if (nextY > y && otherY > y && nextY > otherY - CAR_GAP)
@@ -1722,7 +1722,7 @@ bool moveNorth(float& y, float nextY, float otherY, bool yieldAtLine)
     return stopped;
 }
 
-void moveCar(float nextY)
+void moveCar(float nextY)  // Minhajul Islam | Updates the main car position and braking.
 {
     if (nextY < viewBottom - 26.0f && nextY < carY)
         nextY = carY;
@@ -1730,7 +1730,7 @@ void moveCar(float nextY)
     braking = moveNorth(carY, nextY, followingY, gateBlocksRoad());
 }
 
-void moveBackgroundTraffic(float speed)
+void moveBackgroundTraffic(float speed)  // Azraf Bin Faruque Mahi | Moves the other two cars and makes them yield when needed.
 {
     // At the passive crossing these two drivers yield to the approaching train.
     bool approaching = trainMoving && trainX - TRAIN_LENGTH <= CLEAR_X;
@@ -1750,7 +1750,7 @@ void moveBackgroundTraffic(float speed)
         opposingY = 512.0f;
 }
 
-bool touchesTrain(float y, bool facingDown)
+bool touchesTrain(float y, bool facingDown)  // Md. Abdur Rahman | Checks whether a car and the train overlap.
 {
     float x = carCenter(y, facingDown);
     float halfLength = CAR_HALF_LENGTH * carScale(y);
@@ -1771,7 +1771,7 @@ bool touchesTrain(float y, bool facingDown)
     return false;
 }
 
-void detectCollision()
+void detectCollision()  // Md. Abdur Rahman | Records a collision and starts the impact sound.
 {
     if (!trainMoving || hit)
         return;
@@ -1800,7 +1800,7 @@ void detectCollision()
 }
 
 // Timer and redraw follow the faculty Animation.cpp pattern.
-void update(int value)
+void update(int value)  // Azraf Bin Faruque Mahi | Updates the crossing, traffic and audio on each timer tick.
 {
     if (!paused)
     {
@@ -1846,7 +1846,7 @@ void update(int value)
     glutTimerFunc(16, update, 0);
 }
 
-void resetMotion()
+void resetMotion()  // Jannatul Fardus Natasha | Resets movement and sets the starting positions for a scene.
 {
     seconds = 0;
     carY = 112.0f;
@@ -1884,7 +1884,7 @@ void resetMotion()
     followingY = carY - 70.0f;
 }
 
-void selectScene(int next)
+void selectScene(int next)  // Jannatul Fardus Natasha | Switches scenes and sets the weather for the new scene.
 {
     if (next < 1)
         next = 8;
@@ -1899,7 +1899,7 @@ void selectScene(int next)
     glutPostRedisplay();
 }
 
-void reshape(int w, int h)
+void reshape(int w, int h)  // Azraf Bin Faruque Mahi | Adjusts the view when the window size changes.
 {
     if (w < 1)
         w = 1;
@@ -1929,7 +1929,7 @@ void reshape(int w, int h)
     glMatrixMode(GL_MODELVIEW);
 }
 
-void toggleFullScreen()
+void toggleFullScreen()  // Azraf Bin Faruque Mahi | Switches between fullscreen and windowed mode.
 {
     if (fullScreen)
     {
@@ -1948,7 +1948,7 @@ void toggleFullScreen()
 }
 
 // Keyboard callbacks follow the faculty Event_Listener.cpp switch structure.
-void keyboard(unsigned char key, int x, int y)
+void keyboard(unsigned char key, int x, int y)  // Jannatul Fardus Natasha | Handles scene numbers and other normal keys.
 {
     if (key >= '1' && key <= '8')
     {
@@ -2004,7 +2004,7 @@ void keyboard(unsigned char key, int x, int y)
     glutPostRedisplay();
 }
 
-void specialKeyboard(int key, int x, int y)
+void specialKeyboard(int key, int x, int y)  // Md. Abdur Rahman | Handles arrow keys for scenes and car movement.
 {
     switch (key)
     {
@@ -2033,7 +2033,7 @@ void specialKeyboard(int key, int x, int y)
     glutPostRedisplay();
 }
 
-int main(int argc, char** argv)
+int main(int argc, char** argv)  // Md. Abdur Rahman | Starts the window, audio and event callbacks.
 {
     if (!setupSound(argc, argv))
         return 0;
